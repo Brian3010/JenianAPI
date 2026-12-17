@@ -1,4 +1,4 @@
-﻿
+
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.4.11626.88
@@ -14,6 +14,8 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{0AB3BF05-4346-4AA6-1389-037BE0695223}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jenian.Tests", "tests\Jenian.Tests\Jenian.Tests.csproj", "{A9DC4A7C-FE6C-4A24-AD9B-45F448217A53}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Jenian.Auth.IntegrationTests", "tests\Jenian.Auth.IntegrationTests\Jenian.Auth.IntegrationTests.csproj", "{0B09DDBD-7096-4EDF-9B63-5EFBB6E681B2}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -85,12 +87,25 @@ Global
 		{A9DC4A7C-FE6C-4A24-AD9B-45F448217A53}.Release|x64.Build.0 = Release|Any CPU
 		{A9DC4A7C-FE6C-4A24-AD9B-45F448217A53}.Release|x86.ActiveCfg = Release|Any CPU
 		{A9DC4A7C-FE6C-4A24-AD9B-45F448217A53}.Release|x86.Build.0 = Release|Any CPU
+		{0B09DDBD-7096-4EDF-9B63-5EFBB6E681B2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0B09DDBD-7096-4EDF-9B63-5EFBB6E681B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0B09DDBD-7096-4EDF-9B63-5EFBB6E681B2}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{0B09DDBD-7096-4EDF-9B63-5EFBB6E681B2}.Debug|x64.Build.0 = Debug|Any CPU
+		{0B09DDBD-7096-4EDF-9B63-5EFBB6E681B2}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{0B09DDBD-7096-4EDF-9B63-5EFBB6E681B2}.Debug|x86.Build.0 = Debug|Any CPU
+		{0B09DDBD-7096-4EDF-9B63-5EFBB6E681B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0B09DDBD-7096-4EDF-9B63-5EFBB6E681B2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0B09DDBD-7096-4EDF-9B63-5EFBB6E681B2}.Release|x64.ActiveCfg = Release|Any CPU
+		{0B09DDBD-7096-4EDF-9B63-5EFBB6E681B2}.Release|x64.Build.0 = Release|Any CPU
+		{0B09DDBD-7096-4EDF-9B63-5EFBB6E681B2}.Release|x86.ActiveCfg = Release|Any CPU
+		{0B09DDBD-7096-4EDF-9B63-5EFBB6E681B2}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
 		{A9DC4A7C-FE6C-4A24-AD9B-45F448217A53} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
+		{0B09DDBD-7096-4EDF-9B63-5EFBB6E681B2} = {0AB3BF05-4346-4AA6-1389-037BE0695223}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
 		SolutionGuid = {8730BD6E-00DE-4AE4-9291-3D85451256FB}
