@@ -7,10 +7,10 @@ namespace Jenian.Infrastructure.Persistence.Auth
   /* Add DbContext so Entity Framework Core (EF Core) can:
    *  know what tables to create in the database, in this case this class inherits from
    *    identityDbContext<IdentityUser>.
-   * 
+   *
    *  Track and save custom data if has one (e.g., Shifts, Expenses)
    *  Work with ASP.NET Identity tables
-   * 
+   *
    */
   public class JenianAuthDbContext : IdentityDbContext<ApplicationUser>
 
@@ -24,6 +24,7 @@ namespace Jenian.Infrastructure.Persistence.Auth
     // Create tables
     public DbSet<RefreshToken> RefreshTokens { get; set; }
     public DbSet<ApplicationUser> ApplicationUser { get; set; }
+    public DbSet<AuthSession> AuthSession { get; set; }
 
 
     protected override void OnModelCreating(ModelBuilder builder) {
@@ -43,6 +44,46 @@ namespace Jenian.Infrastructure.Persistence.Auth
               user.DemoExpiresAtUtc
             });
 
+      builder.Entity<AuthSession>()
+        .HasOne(s => s.User)
+        .WithMany()
+        .HasForeignKey(s => s.UserId)
+        .IsRequired()
+        .OnDelete(DeleteBehavior.Cascade);
+
+      builder.Entity<AuthSession>()
+        .HasIndex(session => session.RevokedAtUtc);
+
+      builder.Entity<AuthSession>()
+        .HasIndex(session => session.SessionDeadlineUtc);
+
+      builder.Entity<RefreshTokenHistoryEntry>()
+        .HasOne(token => token.Session)
+        .WithMany()
+        .HasForeignKey(token => token.SessionId)
+        .IsRequired()
+        .OnDelete(DeleteBehavior.Cascade);
+
+      builder.Entity<RefreshTokenHistoryEntry>()
+        .HasIndex(token => token.SessionId)
+        .IsUnique()
+        .HasFilter("[ConsumedAtUtc] IS NULL");
+
+      builder.Entity<RefreshTokenHistoryEntry>()
+        .Property(token => token.Token)
+        .HasMaxLength(88)
+        .IsUnicode(false)
+        .UseCollation("Latin1_General_100_BIN2");
+
+      builder.Entity<RefreshTokenHistoryEntry>()
+        .Property(token => token.ReplacementRefreshToken)
+        .HasMaxLength(88)
+        .IsUnicode(false)
+        .UseCollation("Latin1_General_100_BIN2");
+
+      builder.Entity<RefreshTokenHistoryEntry>()
+        .HasIndex(token => token.Token)
+        .IsUnique();
 
     }
 

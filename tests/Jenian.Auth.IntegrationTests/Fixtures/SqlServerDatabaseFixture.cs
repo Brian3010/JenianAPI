@@ -3,6 +3,8 @@ using Jenian.Infrastructure.Persistence.App;
 using Jenian.Infrastructure.Persistence.Auth;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 
 namespace Jenian.Auth.IntegrationTests.Fixtures
 {
@@ -15,7 +17,9 @@ namespace Jenian.Auth.IntegrationTests.Fixtures
     private string? _appConnectionString;
     public AuthSaveChangesInterceptor AuthSaveFailures { get; } = new();
 
-    public async Task InitializeAsync() {
+    public Task InitializeAsync() => InitializeAsync(authTargetMigration: null);
+
+    public async Task InitializeAsync(string? authTargetMigration) {
       var connectionString = Environment.GetEnvironmentVariable("JENIAN_TEST_SQL_CONNECTION");
 
       if (string.IsNullOrWhiteSpace(connectionString)) {
@@ -28,7 +32,7 @@ namespace Jenian.Auth.IntegrationTests.Fixtures
       sqlStringBuilder.InitialCatalog = _authDatabaseName;
       _authConnectionString = sqlStringBuilder.ConnectionString;
       await using var dbAuthContext = CreateAuthDbContext();
-      await dbAuthContext.Database.MigrateAsync();
+      await dbAuthContext.GetService<IMigrator>().MigrateAsync(authTargetMigration);
 
       _appDatabaseName = $"JenianAppTests_{Guid.NewGuid():N}";
       sqlStringBuilder.InitialCatalog = _appDatabaseName;
